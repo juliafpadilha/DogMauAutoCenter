@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}DogMau Login{% endblock %}
+
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block extra_head %}
+<style>
+  body#login { background: #000 !important; min-height: 100vh; }
+  body#login main, body#login .form-signin, body#login label, body#login p, body#login h1 { color: #fff !important; }
+  body#login .form-control { background: #111; border-color: #333; color: #fff; }
+  body#login .form-control:focus { background: #111; color: #fff; border-color: #555; box-shadow: none; }
+  body#login .btn-danger { background: #c0252b; border: none; }
+</style>
+{% endblock %}
+
+{% block body_attrs %}class="d-flex align-items-center py-4" id="login"{% endblock %}
+
+{% block main %}
+    <main class="form-signin w-100 m-auto">
+      <form id="loginForm" action="/auth/login" method="POST">
+        <img class="mb-4 d-block mx-auto" src="/static/assets/nome.png" alt="DogMau Logo" height="72" />
+        <h1 class="h3 mb-3 fw-normal text-center text-white">Entre com sua conta</h1>
+
+        {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <div class="form-floating">
+          <input type="email" class="form-control" id="floatingInput" name="email" placeholder="name@example.com" />
+          <label for="floatingInput">Email</label>
+        </div>
+        <div class="form-floating">
+          <input type="password" class="form-control" id="floatingPassword" name="password" placeholder="Password" />
+          <label for="floatingPassword">Senha</label>
+        </div>
+        <div class="form-check text-start my-3">
+          <input class="form-check-input" type="checkbox" value="remember-me" id="checkDefault" />
+          <label class="form-check-label" for="checkDefault">Lembre de mim</label>
+        </div>
+        <button class="btn btn-danger w-100 py-2 btn-dogmau" type="submit">Entrar</button>
+        <button class="btn btn-outline-light w-100 py-2 mt-2" type="button" id="btnGoogleLogin">
+           <i class="bi bi-google"></i> Entrar com Google
+        </button>
+        <p class="mt-3 text-center"><a href="/cadastro" class="text-decoration-none text-danger">Não tem conta? Cadastre-se</a></p>
+        <p class="mt-5 mb-3 text-center text-white small">&copy; 2026 DogMau Auto Center</p>
+      </form>
+    </main>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "{{ firebase_api_key | default('') }}",
+            authDomain: "dog-mau-autocenter.firebaseapp.com",
+            projectId: "dog-mau-autocenter",
+        };
+        if (firebaseConfig.apiKey) {
+            firebase.initializeApp(firebaseConfig);
+        }
+    </script>
+    <script src="/static/js/login.js"></script>
+{% endblock %}
